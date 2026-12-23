@@ -44,7 +44,7 @@
         "am",
         "start",
         "-n",
-        "com.dvrold.viewer.legacy/com.dvrold.viewer.MainActivity"
+        "com.dvrold.viewer.legacy/com.dvrold.viewer.SplashActivity"
       ],
       "options": {
         "cwd": "${workspaceFolder}"

@@ -4,6 +4,7 @@
 
 ## คุณสมบัติในแอปเวอร์ชันนี้
 
+- แสดงหน้า Splash พื้นหลังสีดำพร้อมรูปจาก `android-app/icon-app.png` ระหว่างเริ่มแอป
 - ตั้งชื่ออุปกรณ์, IP/Domain, **Media Port**, ชื่อผู้ใช้ และรหัสผ่าน
 - เลือกจำนวนช่องสูงสุด 1, 4, 8 หรือ 16 ช่อง และเปลี่ยนช่องจากหน้าดูภาพ
 - ดูภาพสดทีละช่อง และค้นหา/เล่นรายการบันทึกย้อนหลังจาก DVR ผ่าน parser
@@ -110,7 +111,7 @@ Task นี้เรียกใช้ Gradle 8.14.5 ที่อยู่ใน
 ```powershell
 adb devices
 adb install -r .\android-app\app\build\outputs\apk\legacyParser\debug\app-legacyParser-debug.apk
-adb shell am start -n com.dvrold.viewer.legacy/com.dvrold.viewer.MainActivity
+adb shell am start -n com.dvrold.viewer.legacy/com.dvrold.viewer.SplashActivity
 ```
 
 ถ้า Terminal เปิดอยู่ในโฟลเดอร์ `android-app` ให้ใช้คำสั่งติดตั้งนี้:
@@ -160,6 +161,7 @@ DVR/NVR viewer for Android 8 and later. The app uses the parser and native decod
 
 ## Features
 
+- Show a splash screen with a black background and the image from `android-app/icon-app.png` while the app starts.
 - Configure the device name, IP/domain, **Media Port**, username, and password.
 - Choose up to 1, 4, 8, or 16 channels.
 - View one live channel at a time and search or play DVR recordings through the parser.
@@ -266,7 +268,7 @@ Commands for a VS Code terminal at the repository root:
 ```powershell
 adb devices
 adb install -r .\android-app\app\build\outputs\apk\legacyParser\debug\app-legacyParser-debug.apk
-adb shell am start -n com.dvrold.viewer.legacy/com.dvrold.viewer.MainActivity
+adb shell am start -n com.dvrold.viewer.legacy/com.dvrold.viewer.SplashActivity
 ```
 
 If the terminal is in `android-app`, use this install command:

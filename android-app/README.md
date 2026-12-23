@@ -108,7 +108,7 @@ Task นี้เรียกใช้ Gradle 8.14.5 ที่อยู่ใน
 ```powershell
 adb devices
 adb install -r .\android-app\app\build\outputs\apk\legacyParser\debug\app-legacyParser-debug.apk
-adb shell am start -n com.dvrold.viewer.legacy/com.dvrold.viewer.MainActivity
+adb shell am start -n com.dvrold.viewer.legacy/com.dvrold.viewer.SplashActivity
 ```
 
 ถ้า Terminal เปิดอยู่ในโฟลเดอร์ `android-app` ให้ใช้ path นี้:
