@@ -10,7 +10,7 @@
 - ดูภาพสดทีละช่อง และค้นหา/เล่นรายการบันทึกย้อนหลังจาก DVR ผ่าน parser
 - ถ่ายภาพนิ่งเป็น JPEG ลงคลังภาพส่วนกลางใน `Pictures/DVR-old`
 - เมื่อมีข้อมูล DVR ที่บันทึกไว้ แอปจะเริ่มเล่นกล้อง 2 โดยอัตโนมัติเมื่อเปิดแอป
-- ใช้ปุ่มลูกศรใต้ปุ่มเลือกกล้องเพื่อเลื่อนไประหว่างกล้อง 1–8 และ 9–16
+- ปัดซ้าย/ขวาบนปุ่มเลือกกล้อง หรือใช้ปุ่มลูกศร เพื่อสลับระหว่างกล้อง 1–8 และ 9–16
 - บันทึกสตรีมที่กำลังดูเป็นไฟล์ `.dvr` ของแอป และเปิดไฟล์นั้นย้อนหลังในแอป
 - เข้ารหัสรหัสผ่านที่เก็บในเครื่องด้วย Android Keystore (AES-GCM)
 - เลือก parser อัตโนมัติตาม Media Port ที่รู้จัก หรือบังคับใช้ parser สำหรับ DVR รุ่นเก่า
@@ -167,7 +167,7 @@ DVR/NVR viewer for Android 8 and later. The app uses the parser and native decod
 - View one live channel at a time and search or play DVR recordings through the parser.
 - Save still images as JPEG files in the shared photo collection at `Pictures/DVR-old`.
 - Automatically start Camera 2 when the app opens if DVR settings have been saved. If only one channel is configured, Camera 1 is selected.
-- Use the arrow buttons below the channel selector to switch between cameras 1–8 and 9–16.
+- Swipe left or right across a camera button, or use the arrow buttons, to switch between cameras 1–8 and 9–16.
 - Record the current stream in the app-specific `.dvr` format and play it back in the app.
 - Encrypt the locally stored password with Android Keystore (AES-GCM).
 - Automatically select a parser for recognized Media Ports, or force the parser for older DVRs.

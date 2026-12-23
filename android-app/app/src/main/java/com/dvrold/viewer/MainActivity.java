@@ -19,7 +19,9 @@ import android.os.Looper;
 import android.provider.MediaStore;
 import android.content.res.Configuration;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.Window;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -419,6 +421,7 @@ public final class MainActivity extends Activity {
                 refreshChannels();
                 startCurrentChannel();
             });
+            attachChannelSwipe(button);
             GridLayout.LayoutParams params = new GridLayout.LayoutParams();
             params.width = 0;
             params.height = dp(42);
@@ -426,6 +429,55 @@ public final class MainActivity extends Activity {
             params.setMargins(dp(4), dp(3), dp(4), dp(3));
             channelGrid.addView(button, params);
         }
+    }
+
+    private void attachChannelSwipe(Button button) {
+        int touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
+        button.setOnTouchListener(new View.OnTouchListener() {
+            private float downX;
+            private float downY;
+            private boolean horizontalSwipe;
+
+            @Override
+            public boolean onTouch(View view, MotionEvent event) {
+                switch (event.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        downX = event.getX();
+                        downY = event.getY();
+                        horizontalSwipe = false;
+                        button.setPressed(true);
+                        return true;
+                    case MotionEvent.ACTION_MOVE:
+                        float deltaX = event.getX() - downX;
+                        float deltaY = event.getY() - downY;
+                        if (Math.abs(deltaX) > touchSlop && Math.abs(deltaX) > Math.abs(deltaY)) {
+                            horizontalSwipe = true;
+                        }
+                        button.setPressed(!horizontalSwipe && isTouchInside(button, event));
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                        if (horizontalSwipe) {
+                            float swipeDistance = event.getX() - downX;
+                            changePage(swipeDistance < 0 ? 1 : -1);
+                        } else if (isTouchInside(button, event)) {
+                            button.performClick();
+                        }
+                        button.setPressed(false);
+                        return true;
+                    case MotionEvent.ACTION_CANCEL:
+                        horizontalSwipe = false;
+                        button.setPressed(false);
+                        return true;
+                    default:
+                        return true;
+                }
+            }
+        });
+    }
+
+    private boolean isTouchInside(View view, MotionEvent event) {
+        return event.getX() >= 0 && event.getX() < view.getWidth()
+                && event.getY() >= 0 && event.getY() < view.getHeight();
     }
 
     private void changePage(int delta) {
@@ -446,8 +498,8 @@ public final class MainActivity extends Activity {
         if (pageHint != null) {
             pageHint.setVisibility(pageCount > 1 ? View.VISIBLE : View.GONE);
             pageHint.setText(channelPage == 0
-                ? "กด › เพื่อเลื่อนไปเลือกกล้อง 9–16"
-                : "กด ‹ เพื่อกลับไปเลือกกล้อง 1–8");
+                ? "ปัดซ้ายหรือกด › เพื่อเลือกกล้อง 9–16"
+                : "ปัดขวาหรือกด ‹ เพื่อกลับไปกล้อง 1–8");
         }
     }
 
