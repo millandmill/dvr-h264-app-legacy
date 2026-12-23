@@ -1,5 +1,17 @@
 # DVR-old สำหรับ Android
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/millandmill/dvr-h264-app-legacy/refs/heads/main/android-app/icon-app.png" alt="icon-app" width="200">
+</p>
+
+# Screenshot
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/millandmill/dvr-h264-app-legacy/refs/heads/main/screenshot/01.png" alt="Screenshot01" width="280">
+  <img src="https://raw.githubusercontent.com/millandmill/dvr-h264-app-legacy/refs/heads/main/screenshot/02.png" alt="Screenshot02" width="280">
+</p>
+
+
 แอปดูภาพ DVR/NVR สำหรับ Android 8 ขึ้นไป ใช้ parser และ native decoder พร้อมหน้าตาที่อ้างอิงจากภาพตัวอย่าง โปรเจกต์นี้เป็นแอปแยกใน `android-app` และไม่ใช้ Google Mobile Services (GMS)
 
 ## คุณสมบัติในแอปเวอร์ชันนี้
