@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.dvrold.viewer'
+    compileSdk 35
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    defaultConfig {
+        applicationId 'com.dvrold.viewer'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+        manifestPlaceholders = [appLabel: 'DVR-old']
+    }
+
+    flavorDimensions += 'parserCompatibility'
+    productFlavors {
+        legacyParser {
+            dimension 'parserCompatibility'
+            targetSdk 22
+            buildConfigField 'boolean', 'USE_FAST_H264', 'true'
+            applicationIdSuffix '.legacy'
+            versionNameSuffix '-legacy-parser'
+            manifestPlaceholders = [appLabel: 'DVR-old (Legacy)']
+        }
+    }
+
+    sourceSets {
+        main {
+            java.srcDirs = ['src/main/java']
+            jniLibs.srcDirs = ['src/main/jniLibs']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+}
